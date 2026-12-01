@@ -36,8 +36,10 @@ Run `scripts/inventory.sh <pkg> <owner>...` once with every owner: the orgs the 
 
 ### 3. Gate and merge each pod PR
 
-On each report, gate on four facts: done reported, `mergeable` true with `mergeStateStatus` CLEAN, no changes-requested review or unresolved thread, all checks pass. A repo with no PR checks is gated by running its tests on the merged result locally.
+On each report, gate on four facts: done reported with evidence, `mergeable` true with `mergeStateStatus` CLEAN, no changes-requested review or unresolved thread, all checks pass. A repo with no PR checks is gated by running its tests on the merged result locally.
 
+- Read the report against the brief's Done when, D1 to D6. Each check needs its evidence: the command and its result, or the PR and its CI state. A check with no evidence, or evidence that shows it failing, means the repo is not done: mail the pod on its thread naming the check, and gate the next report from scratch.
+- A report of blocked names the check that cannot pass. Hold the pod and raise a decision-request with that check.
 - Clean → `scripts/merge-pr.sh <owner/repo> <pr>`. It uses the merge queue when a ruleset has one. Otherwise it uses the method the repo allows: squash, then merge commit, then rebase. stdout is JSON with `method` and `state`. `state` OPEN after `method: queue` means queued. Poll until it reads MERGED before tearing down.
 - Not clean → hold. Keep the pod, and raise a decision-request naming the PR and what holds it.
 - `DIRTY` after another merge (for example Renovate bumping the same package) → mail the pod on its thread: rebase, keep the target version, re-verify, report again. Gate the rebased PR from scratch.
@@ -70,6 +72,7 @@ Lead with state: merged, released (with versions), pods out, held and why, next 
 - `gh pr merge --admin`, or an empty-commit push, without the owner's approval.
 - Moving a shared workflow tag (`v1`, `v2`) as a side effect. It is a separate decision.
 - Leaving the repo workspace open after `unit close`.
+- Counting a repo as done on a report that claims the Done when checks without evidence for each.
 
 ## References
 
@@ -77,3 +80,13 @@ Lead with state: merged, released (with versions), pods out, held and why, next 
 - `scripts/`: inventory, merge, release-CI trigger, teardown
 - `cyberfleet:authority-governance`, `cyberfleet:merge-backstop-governance`: merge authority and order
 - `repobuddy:min-release-age`: exemptions for freshly released packages
+
+## Done when
+
+Before reporting done, check each of these against the result. Report any that fails.
+
+- **C1.** Every brief sent to a pod carries the Done when block (D1 to D6) and the worker contract from `brief.md`.
+- **C2.** No repo is counted done or merged on a pod report that lacks evidence for any of D1 to D6.
+- **C3.** No PR or release PR was merged unless its checks passed and it was mergeable with `mergeStateStatus` CLEAN.
+- **C4.** Each package reported released has its new version in the npm registry's `dist-tags` or `versions`.
+- **C5.** The final report names every repo as merged, released, held with the reason, or skipped with the reason.

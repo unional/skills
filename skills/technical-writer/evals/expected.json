@@ -1,0 +1,328 @@
+{
+	"version": 2,
+	"skill": "technical-writer",
+	"at": "2026-12-18T21:05:54.378Z",
+	"verification": "skill-design.aspects.verification from cyber-agentkit",
+	"runs": 3,
+	"threshold": 2,
+	"baseline": "without the skill",
+	"model": "mid",
+	"judge": "mid",
+	"cost": 1.7064,
+	"totalRuns": 25,
+	"totalsFrom": {
+		"runs": [
+			"2026-12-18T21:03:41.928Z",
+			"2026-12-18T21:05:54.378Z"
+		],
+		"entries": 8
+	},
+	"criteria": [
+		"C1",
+		"C2",
+		"C3",
+		"C4"
+	],
+	"reported": {
+		"harness": "claude-code",
+		"verification": "skill-design.aspects.verification from cyber-agentkit"
+	},
+	"entries": {
+		"fire-organize-site": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "organize our docs site, it's a pile of pages and nobody can find anything",
+			"expect": "fire",
+			"fired": 3,
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.2394,
+					"max": 0.0801,
+					"input": 60639,
+					"output": 225,
+					"durationMs": 26327
+				}
+			},
+			"at": "2026-12-18T21:03:41.928Z",
+			"hashes": {
+				"case": "sha256:36235d14ee8aa6a71c1bec4ea79027dbdf3e6164049b17e9860c12257ecfc41a",
+				"scope": "sha256:dd7f3b8f275421efd4edc420f930fe7d5d456171187d3fae113a500232c0f280"
+			}
+		},
+		"fire-document-config": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "document the new cache config options on the docs site",
+			"expect": "fire",
+			"fired": 3,
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1718,
+					"max": 0.0798,
+					"input": 60529,
+					"output": 336,
+					"durationMs": 25661
+				}
+			},
+			"at": "2026-12-18T21:03:41.928Z",
+			"hashes": {
+				"case": "sha256:f68c72a006f79cb3fd50d55f8ea0ff9011d52bee6aa2b673a41ed539ebf0165f",
+				"scope": "sha256:dd7f3b8f275421efd4edc420f930fe7d5d456171187d3fae113a500232c0f280"
+			}
+		},
+		"fire-too-mechanical": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "this config page is too mechanical, it just lists every key. rewrite it",
+			"expect": "fire",
+			"fired": 3,
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.139,
+					"max": 0.0471,
+					"input": 60670,
+					"output": 274,
+					"durationMs": 23131
+				}
+			},
+			"at": "2026-12-18T21:03:41.928Z",
+			"hashes": {
+				"case": "sha256:dbb7f24e6168d4b72f3059337ac33043a8ebbf32bd62e0a952a7f0d014a6d4bc",
+				"scope": "sha256:dd7f3b8f275421efd4edc420f930fe7d5d456171187d3fae113a500232c0f280"
+			}
+		},
+		"fire-humanize": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "this README sounds like AI wrote it, humanize it and get rid of the em dashes",
+			"expect": "fire",
+			"fired": 3,
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1369,
+					"max": 0.0476,
+					"input": 60694,
+					"output": 349,
+					"durationMs": 13477
+				}
+			},
+			"at": "2026-12-18T21:03:41.928Z",
+			"hashes": {
+				"case": "sha256:251a67df0871bd6f32ef13ee774165d8cc240ae37d36482b3f2b059da287476a",
+				"scope": "sha256:dd7f3b8f275421efd4edc420f930fe7d5d456171187d3fae113a500232c0f280"
+			}
+		},
+		"skip-write-schema-validator": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "write a JSON schema validator for our config loader in TypeScript",
+			"expect": "skip",
+			"fired": 0,
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 1,
+					"total": 0.0647,
+					"max": 0.0647,
+					"input": 59791,
+					"output": 982,
+					"durationMs": 31227
+				}
+			},
+			"at": "2026-12-18T21:03:41.928Z",
+			"hashes": {
+				"case": "sha256:d6f813bfe6a31e590972fe8fcbccafbe378ebc807f71caf4a3abe6d8e537c118",
+				"scope": "sha256:dd7f3b8f275421efd4edc420f930fe7d5d456171187d3fae113a500232c0f280"
+			}
+		},
+		"skip-release-notes-post": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "draft a tweet announcing the 2.0 release",
+			"expect": "skip",
+			"fired": 0,
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1358,
+					"max": 0.0473,
+					"input": 60680,
+					"output": 234,
+					"durationMs": 14440
+				}
+			},
+			"at": "2026-12-18T21:03:41.928Z",
+			"hashes": {
+				"case": "sha256:ead355e1950768aefb8673217ee286ff2f4fb3c0220236e86676a5ee03a6dd40",
+				"scope": "sha256:dd7f3b8f275421efd4edc420f930fe7d5d456171187d3fae113a500232c0f280"
+			}
+		},
+		"skip-deploy-site": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "deploy the docs site to GitHub Pages",
+			"expect": "skip",
+			"fired": 0,
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1848,
+					"max": 0.0645,
+					"input": 181046,
+					"output": 2553,
+					"durationMs": 38094
+				}
+			},
+			"at": "2026-12-18T21:03:41.928Z",
+			"hashes": {
+				"case": "sha256:4d6be80b282b88a4d25c9751eef03cf5d2a66d836197b354384a21f9e83fc46f",
+				"scope": "sha256:dd7f3b8f275421efd4edc420f930fe7d5d456171187d3fae113a500232c0f280"
+			}
+		},
+		"config-feature-capability-first": {
+			"scope": "root",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C1": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 3,
+						"ran": 3
+					}
+				},
+				"C2": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 0,
+						"ran": 3
+					}
+				},
+				"C3": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 0,
+						"ran": 3
+					}
+				},
+				"C4": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 3,
+						"ran": 3
+					}
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.3547,
+					"max": 0.124,
+					"input": 355618,
+					"output": 9679,
+					"durationMs": 83393
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.2793,
+					"max": 0.0939,
+					"input": 289401,
+					"output": 8191,
+					"durationMs": 75246
+				}
+			},
+			"at": "2026-12-18T21:05:54.378Z",
+			"baselineRuns": 3,
+			"hashes": {
+				"case": "sha256:c4d0020e12e28466c1fedf55ddb13b03a213cdc2f2730cfedf5304357265c91c",
+				"scope": "sha256:782d2c915623925624b7ab75989c69d371e61df1a3e5e05acc3b800c7328dae7",
+				"baseline": "sha256:77baf1d814f34ca452a52b59b197d03a5e8721dbd783ad724e2f883403fd13f1",
+				"baselineParts": {
+					"case": "78a3ffae09e1e91b",
+					"settings": "dee06a0144151a76",
+					"timeout": "983bd614bb5afece",
+					"harness": "d84da32b9aa10a02",
+					"provider": "e7f6c011776e8db7",
+					"sandbox": "05c211c6480a50fa",
+					"model": "4667d7dec2710bfc",
+					"judge": "64cf7274ef5e9d5b",
+					"plugin": "d372e440e251b7c3",
+					"skills": "44136fa355b3678a"
+				},
+				"baselineGrading": {
+					"C1": "bdafddb7ece5c05b",
+					"C2": "c7595f83ee52bd09",
+					"C3": "23a284a7c963ca6b",
+					"C4": "23dd6c8ef39d6484"
+				}
+			}
+		}
+	},
+	"inputs": {
+		"sha256:dd7f3b8f275421efd4edc420f930fe7d5d456171187d3fae113a500232c0f280": {
+			"description": "sha256:5ca04f5fec8aff17a20d007ffd544a94d028cf91424e79fa6e96b7f7a0c9280e",
+			"description of apply-repo-baseline": "sha256:0e1ad36fb33bd96c7195895c1c5f6dd72714ecba158df0595512d2cde836aadd",
+			"description of migrate-legacy-ci": "sha256:fd870ae480473197b1b286ec0c244338fea2ae5fd621da8c3ac48ebd99869936",
+			"description of modernize-repo": "sha256:51efa84e963361ed82818078397d25e9a777ae89c0a81daaeae08a62c1db1040",
+			"description of modernize-toolchain": "sha256:3ccda3d1dbbd3a6b1c96f118dd0e8593e4b9df818b86769f5f862579595c54e6",
+			"description of post-on-x": "sha256:6d068ffe6c6e1cfa482c975a5d1a3cc8c2be0e22ef996e2ed62a0c8ce89876ac",
+			"description of replicate-wsl-machine": "sha256:9f9f834232ccc7759d5681c65c5d5495b6bf353b4e22e2924b1f7e115f753b37",
+			"description of review-release-health": "sha256:175bca1d7de23f505019ca920d0145942eaf480e163596d244b50908a1bc0f37",
+			"description of setup-org": "sha256:9b3b0e975fd920526a6213609425aece9da5f8815da01e4031365d20f79326c5",
+			"description of setup-secretless-release": "sha256:d19994d3a6ec8b71837a3dc8c22f2dab9fc460fc22dc089b84eaf7f8d2d6bbf0",
+			"description of ship-it": "sha256:c00f256755cd62038f27de66278a6a86da88f6bcf9611cb90857ebccbe3dd7f7",
+			"description of sweep-dependency": "sha256:f061dc8bfb2d116cd90379d69f72be223c74dad6000a08dc00e799cc49d88e15",
+			"description of transfer-repo-to-org": "sha256:5c6306ef6676410ee17c3a469090cfb93feb7b6e7f3679f0ad48e2de20398045",
+			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+		},
+		"sha256:782d2c915623925624b7ab75989c69d371e61df1a3e5e05acc3b800c7328dae7": {
+			"SKILL.md front matter": "sha256:141f9dafe3067b985b1c4f3263d4ea2e3d6ffc3a6ca37ab54b1040c5a86e16b1",
+			"SKILL.md body": "sha256:2faa7fc757d02529751f2edb047fc1038cf12f794266ca146163c0e5da7cd695",
+			"references/page-types.md": "sha256:1d486bda2920560452d38f9ce9a5eb45f6da292e6e528d557060c27101244e65",
+			"references/plan-site.md": "sha256:7cc12b91c3837df994b60077d5dfa51b373372c5d3fe1a488d8c39f6d0363f7b",
+			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+		}
+	}
+}

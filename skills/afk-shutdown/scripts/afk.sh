@@ -10,6 +10,8 @@
 #                                    schedule the shutdown (default 2 minutes)
 #
 # Every command prints one JSON object on stdout.
+# AFK_SHUTDOWN_CMD replaces the program that powers the machine off (shutdown, shutdown.exe, and
+# the sudo before it), so a test can point it at a recorder; it gets the platform's arguments.
 # AFK_DIR (default ~/.afk) holds the state. A marker untouched for AFK_STALE_MINUTES
 # (default 180) belongs to a session that died, and no longer holds the shutdown.
 set -euo pipefail
@@ -232,18 +234,27 @@ shutdown)
 		esac
 	done
 	p="$(platform)"
+	over="${AFK_SHUTDOWN_CMD:-}"
 	case "$p" in
 	wsl | windows)
-		exe="$(command -v shutdown.exe || echo /mnt/c/Windows/System32/shutdown.exe)"
+		# WSL puts the Windows PATH on its own by default, and Git Bash keeps it.
+		exe="${over:-$(command -v shutdown.exe || true)}"
+		if [ -z "$exe" ]; then
+			printf '{"platform":%s,"scheduled":false,"error":%s}\n' "$(json_str "$p")" \
+				"$(json_str "shutdown.exe is not on PATH; on WSL, check that appendWindowsPath is not false in /etc/wsl.conf")"
+			exit 1
+		fi
 		run=(env MSYS_NO_PATHCONV=1 "$exe" /s /t "$((delay * 60))")
 		cancel="shutdown.exe /a"
 		;;
 	macos)
-		run=(sudo -n shutdown -h "+$delay")
+		if [ -n "$over" ]; then run=("$over" -h "+$delay"); else run=(sudo -n shutdown -h "+$delay"); fi
 		cancel="sudo killall shutdown"
 		;;
 	linux)
-		if [ "$(id -u)" = 0 ]; then run=(shutdown -h "+$delay"); else run=(sudo -n shutdown -h "+$delay"); fi
+		if [ -n "$over" ]; then run=("$over" -h "+$delay")
+		elif [ "$(id -u)" = 0 ]; then run=(shutdown -h "+$delay")
+		else run=(sudo -n shutdown -h "+$delay"); fi
 		cancel="sudo shutdown -c"
 		;;
 	*)

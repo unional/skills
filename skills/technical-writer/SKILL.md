@@ -1,15 +1,38 @@
 ---
 name: technical-writer
-description: "Apply a consistent documentation standard: controlled plain prose, one home per fact, and every external claim backed by a source. Use when writing or revising documentation, READMEs, or skill bodies; when deciding where a document belongs; when moving, renaming, or splitting a page; when a draft reads as generated and needs its rhythm, filler words, or em dashes fixed; or on requests like 'improve the docs', 'audit the docs', 'this page is too long', 'this sounds like AI', 'humanize this', 'remove the em dashes', or 'where should this be documented'."
+description: "Plan, place, and write docs to one standard: reader tasks first, one home per fact, plain prose. Use when planning or organizing a docs site, documenting a feature or config file, writing or revising documentation, READMEs, or skill bodies; when deciding where a document belongs or which page type it is; when moving, renaming, or splitting a page; when a draft reads as generated and needs its rhythm, filler words, or em dashes fixed; or on requests like 'organize the docs site', 'plan the docs', 'this page is too mechanical', 'document this config', 'improve the docs', 'audit the docs', 'this page is too long', 'this sounds like AI', 'humanize this', 'remove the em dashes', or 'where should this be documented'."
 ---
 
 # Technical Writer
 
 Decide three things in order: whether the content earns its place, where it belongs, and how it reads. Placement errors survive editing, so settle them first.
 
+## Plan the site first
+
+Plan before you write when the work adds pages, documents a feature or config file, or reorganizes a site. Do the same when a page reads mechanical: it lists keys or options instead of what they let the reader do. Follow [references/plan-site.md](references/plan-site.md).
+
+The plan starts from what the reader wants to do and what the product does for them. Pages follow from that list. A key-by-key listing is never the first page of a feature.
+
+The first page of a feature or config file is a how-to for its main task, titled by the goal ("Retry failed requests"). It follows the capability, not the keys:
+
+1. What the reader can do with it, in one or two sentences.
+2. When to use it, and when not to.
+3. The steps, with one working example.
+4. The behavior that changes the result where keys interact or a rule overrides them, such as a limit, a precedence, or an exception. One line each.
+5. A link to the schema or reference for every key.
+
+Do not give each key its own heading or paragraph. Name a key where a step or a behavior needs it. A longer account of why it behaves that way is an explanation: give it its own page and link to it.
+
 ## Does it earn its place
 
-Classify a page by its intended use, not by its path or title. A tutorial leads the reader through ordered steps. A reference supports lookup.
+Classify a page by its intended use, not by its path or title. Give each page one type:
+
+- A tutorial teaches a newcomer through one fixed path to a working result.
+- A how-to takes a competent reader through the steps of one task.
+- A reference states facts the reader looks up mid-task.
+- An explanation says why and how something works, read away from the task.
+
+Two questions decide the type. Does the page guide action or build understanding? Does the reader study it or use it at work? When a page answers both ways, it mixes types: split it. Classify and split with [references/page-types.md](references/page-types.md).
 
 Split a page that holds two concerns. Test: can you name what the page delivers without saying "and"?
 
@@ -24,6 +47,8 @@ Read `LOOKUP.DOC.md` first if the project has one. Check the repository root, th
 Most repositories will not have one, and a flat repository does not need one. Infer the homes from the layout instead, and state which you assumed before you move anything.
 
 Give every load-bearing fact (one that other pages depend on) exactly one home. Link to that home from every other page. Two copies of a fact drift: a change lands in one and misses the other.
+
+Per-key detail of a config file lives in its JSON schema: type, default, allowed values, and what each key does. Editors show it on hover, and the validator enforces it. The site explains the capability and links to the schema. Add missing schema descriptions in the same change.
 
 Most documentation toolchains do not validate internal links, and hand-maintained navigation does not update itself. So:
 
@@ -137,3 +162,12 @@ Run the cheapest probes first. The commands below assume a git repository and PO
    A hit is a prompt to reread the sentence, not a rule to rewrite it.
 
 This is guidance, not a script.
+
+## Done when
+
+Before reporting done, check each of these against the result. Report any that fails.
+
+- **C1.** Each page written or revised is one type (tutorial, how-to, reference, or explanation); material of another type moved to its own page and is linked.
+- **C2.** A page documenting a feature or config file presents the capability first: what the reader can do, when to use it, and how it behaves.
+- **C3.** Per-key config detail sits in the JSON schema's descriptions, and the site page links to the schema instead of copying a key list.
+- **C4.** Each new page has its navigation entry in the same change.

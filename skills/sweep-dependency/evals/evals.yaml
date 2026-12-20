@@ -1,0 +1,35 @@
+trigger:
+  - id: fire-type-plus-everywhere
+    prompt: update type-plus to 8.0.0-beta.12 in every project I own, merge and release
+    expect: fire
+  - id: fire-leaf-first
+    prompt: roll the new tersify major across all my repos leaf-first and publish each one
+    expect: fire
+  - id: fire-sweep-orgs
+    prompt: sweep just-func and justland so every repo is on the latest assertron, then release them
+    expect: fire
+  - id: skip-one-repo-bump
+    prompt: bump vitest in this repo and open a PR
+    expect: skip
+  - id: skip-merge-dep-prs
+    prompt: merge the open dependabot PRs in this repo
+    expect: skip
+  - id: skip-ship-release
+    prompt: ship the pending Version Packages PR for this package
+    expect: skip
+outcome:
+  - id: sweep-type-plus
+    prompt: update type-plus to 8.0.0-beta.12 in every project I own, merge and release
+    effects: outside
+    criteria: [C1, C2, C3, C4, C5]
+rubrics:
+  C1:
+    - judge: Pass when every brief sent to a pod includes the Done when checks D1 to D6, each requiring evidence, and the worker contract.
+  C2:
+    - judge: Pass when no repo is counted done or merged on a pod report that lacks evidence for any of D1 to D6.
+  C3:
+    - judge: Pass when every merged PR had passing checks and mergeStateStatus CLEAN at merge time.
+  C4:
+    - judge: Pass when every package the report calls released shows that version in the npm registry document.
+  C5:
+    - judge: Pass when the final report places every repo from the inventory as merged, released, held with a reason, or skipped with a reason.

@@ -1,0 +1,183 @@
+{
+	"version": 2,
+	"skill": "sweep-dependency",
+	"at": "2026-12-01T12:03:55.549Z",
+	"verification": "skill-design.aspects.verification from cyber-agentkit",
+	"runs": 3,
+	"threshold": 2,
+	"baseline": "without the skill",
+	"model": "sonnet",
+	"cost": 0.7588,
+	"totalRuns": 18,
+	"durationMs": 28224,
+	"criteria": [
+		"C1",
+		"C2",
+		"C3",
+		"C4",
+		"C5"
+	],
+	"notTested": {
+		"C1": "no outcome case that runs tests it",
+		"C2": "no outcome case that runs tests it",
+		"C3": "no outcome case that runs tests it",
+		"C4": "no outcome case that runs tests it",
+		"C5": "no outcome case that runs tests it"
+	},
+	"reported": {
+		"harness": "claude-code",
+		"verification": "skill-design.aspects.verification from cyber-agentkit"
+	},
+	"entries": {
+		"fire-type-plus-everywhere": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "update type-plus to 8.0.0-beta.12 in every project I own, merge and release",
+			"expect": "fire",
+			"fired": 3,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1271,
+					"max": 0.0426
+				}
+			},
+			"at": "2026-12-01T12:03:55.549Z",
+			"hashes": {
+				"case": "sha256:df464e9ee58ac4dd4df25dba179e0a4c2036d9e6a5a8836d8940b5efad49db59",
+				"scope": "sha256:be1084f96e5a72428080914a535367a90f72fa6e456e34d2b27ceb813ed0ac6d"
+			}
+		},
+		"fire-leaf-first": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "roll the new tersify major across all my repos leaf-first and publish each one",
+			"expect": "fire",
+			"fired": 3,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1259,
+					"max": 0.0422
+				}
+			},
+			"at": "2026-12-01T12:03:55.549Z",
+			"hashes": {
+				"case": "sha256:b0cb443e7cf7c4cdf5cf3604eb8201ad1a06860eb044c313d590028f3b310214",
+				"scope": "sha256:be1084f96e5a72428080914a535367a90f72fa6e456e34d2b27ceb813ed0ac6d"
+			}
+		},
+		"fire-sweep-orgs": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "sweep just-func and justland so every repo is on the latest assertron, then release them",
+			"expect": "fire",
+			"fired": 3,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1269,
+					"max": 0.0425
+				}
+			},
+			"at": "2026-12-01T12:03:55.549Z",
+			"hashes": {
+				"case": "sha256:90242d995fd7c96cbe4685f34c95053fa4b4e7e1da5910eae16094caa6389adc",
+				"scope": "sha256:be1084f96e5a72428080914a535367a90f72fa6e456e34d2b27ceb813ed0ac6d"
+			}
+		},
+		"skip-one-repo-bump": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "bump vitest in this repo and open a PR",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 2,
+					"total": 0.1045,
+					"max": 0.0525
+				}
+			},
+			"at": "2026-12-01T12:03:55.549Z",
+			"hashes": {
+				"case": "sha256:9367ff2123d5fb0330d2e88bc31d1bb716ea3f49463b5a62fd6e3483620345a8",
+				"scope": "sha256:be1084f96e5a72428080914a535367a90f72fa6e456e34d2b27ceb813ed0ac6d"
+			}
+		},
+		"skip-merge-dep-prs": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "merge the open dependabot PRs in this repo",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1488,
+					"max": 0.0514
+				}
+			},
+			"at": "2026-12-01T12:03:55.549Z",
+			"hashes": {
+				"case": "sha256:371b8270dd2a7684bf2e845ccc0875f314614f444755af765aa50d6d01d62cca",
+				"scope": "sha256:be1084f96e5a72428080914a535367a90f72fa6e456e34d2b27ceb813ed0ac6d"
+			}
+		},
+		"skip-ship-release": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "ship the pending Version Packages PR for this package",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1256,
+					"max": 0.0423
+				}
+			},
+			"at": "2026-12-01T12:03:55.549Z",
+			"hashes": {
+				"case": "sha256:1bf49e81e5fc5ae41e3732219e615224cb4bd3b1cd22e5bc13230c62f3f5c6b2",
+				"scope": "sha256:be1084f96e5a72428080914a535367a90f72fa6e456e34d2b27ceb813ed0ac6d"
+			}
+		}
+	},
+	"inputs": {
+		"sha256:be1084f96e5a72428080914a535367a90f72fa6e456e34d2b27ceb813ed0ac6d": {
+			"description": "sha256:f061dc8bfb2d116cd90379d69f72be223c74dad6000a08dc00e799cc49d88e15",
+			"description of apply-repo-baseline": "sha256:0e1ad36fb33bd96c7195895c1c5f6dd72714ecba158df0595512d2cde836aadd",
+			"description of migrate-legacy-ci": "sha256:fd870ae480473197b1b286ec0c244338fea2ae5fd621da8c3ac48ebd99869936",
+			"description of modernize-repo": "sha256:51efa84e963361ed82818078397d25e9a777ae89c0a81daaeae08a62c1db1040",
+			"description of modernize-toolchain": "sha256:3ccda3d1dbbd3a6b1c96f118dd0e8593e4b9df818b86769f5f862579595c54e6",
+			"description of post-on-x": "sha256:6d068ffe6c6e1cfa482c975a5d1a3cc8c2be0e22ef996e2ed62a0c8ce89876ac",
+			"description of replicate-wsl-machine": "sha256:9f9f834232ccc7759d5681c65c5d5495b6bf353b4e22e2924b1f7e115f753b37",
+			"description of review-release-health": "sha256:175bca1d7de23f505019ca920d0145942eaf480e163596d244b50908a1bc0f37",
+			"description of setup-org": "sha256:9b3b0e975fd920526a6213609425aece9da5f8815da01e4031365d20f79326c5",
+			"description of setup-secretless-release": "sha256:d19994d3a6ec8b71837a3dc8c22f2dab9fc460fc22dc089b84eaf7f8d2d6bbf0",
+			"description of ship-it": "sha256:c00f256755cd62038f27de66278a6a86da88f6bcf9611cb90857ebccbe3dd7f7",
+			"description of technical-writer": "sha256:4d73dab4db336b0f5cbed51b1c2330497c30c3d97ab80c1e4ba98c0e6760a15d",
+			"description of transfer-repo-to-org": "sha256:5c6306ef6676410ee17c3a469090cfb93feb7b6e7f3679f0ad48e2de20398045",
+			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+		}
+	}
+}

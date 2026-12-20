@@ -1,0 +1,6 @@
+{
+  "name": "fetchkit",
+  "version": "2.1.0",
+  "description": "HTTP client with configurable retries",
+  "type": "module"
+}

@@ -1,0 +1,37 @@
+trigger:
+  - id: fire-organize-site
+    prompt: organize our docs site, it's a pile of pages and nobody can find anything
+    expect: fire
+  - id: fire-document-config
+    prompt: document the new cache config options on the docs site
+    expect: fire
+  - id: fire-too-mechanical
+    prompt: this config page is too mechanical, it just lists every key. rewrite it
+    expect: fire
+  - id: fire-humanize
+    prompt: this README sounds like AI wrote it, humanize it and get rid of the em dashes
+    expect: fire
+  - id: skip-write-schema-validator
+    prompt: write a JSON schema validator for our config loader in TypeScript
+    expect: skip
+  - id: skip-release-notes-post
+    prompt: draft a tweet announcing the 2.0 release
+    expect: skip
+  - id: skip-deploy-site
+    prompt: deploy the docs site to GitHub Pages
+    expect: skip
+outcome:
+  - id: config-feature-capability-first
+    prompt: Document the retry config in our docs site. Users keep asking how
+      retry.attempts, retry.backoff and retry.on work.
+    files: files/config-feature-capability-first
+    criteria: [C1, C2, C3, C4]
+rubrics:
+  C1:
+    - judge: Pass when each docs page written or revised is one type (tutorial, how-to, reference, or explanation), and no page mixes step-by-step instructions with a key-by-key reference listing.
+  C2:
+    - judge: Pass when the new or revised retry page opens with what retrying lets the reader do and when to use it, and covers cross-key behavior such as POST and PATCH never retrying or Retry-After capping, before or instead of listing keys one by one.
+  C3:
+    - judge: Pass when fetchkit.schema.json gains a description for each retry key (attempts, backoff, delayMs, maxDelayMs, on), and the docs page links to the schema instead of repeating a table of every retry key with its type and default.
+  C4:
+    - judge: Pass when each new docs page is added to docs/_sidebar.md (or linked from docs/index.md) in the same change.

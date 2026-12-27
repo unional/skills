@@ -65,7 +65,7 @@ Then change only what names the old org or does not fit the new one:
 | Path | Change |
 | --- | --- |
 | `profile/README.md` | rewrite from Step 1: what the org ships, one table if it ships more than one thing, one **Read more** link |
-| `README.md` | the org name; drop the **Workflows** and **Versioning** sections; say that repos call `repobuddy/.github` at `@v2`; keep in **Organization setup** only the lines that apply to this org, each marked *Done* or *Not yet* (in a new org, none is in place) |
+| `README.md` | the org name; drop the **Workflows** and **Versioning** sections; say that repos call `repobuddy/.github` at `@v2`; keep in **Organization setup** only the lines that apply to this org. Mark each *Done* or *Not yet* from what you check, not from the reference or from the org being new (see **Check the security settings** in Step 3) |
 | `AGENTS.md` | the org name; drop **The glyph** section and everything about workflows, actions, and tests |
 | `.github/CONTRIBUTING.md`, `pull_request_template.md`, `ISSUE_TEMPLATE/bug_report.yml` | per Step 1 |
 | `.github/SUPPORT.md`, `SECURITY.md`, `ISSUE_TEMPLATE/config.yml` | point questions at the chosen channel. Discussions is `https://github.com/<org>/community/discussions`. Replace or drop the reference's docs-site links |
@@ -107,6 +107,18 @@ gh repo edit <org>/community --enable-discussions
 ```
 
 The owner then sets `community` as the organization's discussion source. Changing the source later [does not move existing threads](https://docs.github.com/en/organizations/managing-organization-settings/enabling-or-disabling-github-discussions-for-an-organization), so if the org already has threads in another repo, ask the owner before you move the source.
+
+### Check the security settings
+
+A new org is not a blank one: GitHub's default security configuration can turn CodeQL and private vulnerability reporting on for the repos you just created. Check before you mark either line:
+
+```bash
+gh api orgs/<org>/code-security/configurations/defaults
+gh api repos/<org>/.github/private-vulnerability-reporting        # {"enabled": true}
+gh api repos/<org>/.github/code-scanning/default-setup -q .state  # configured
+```
+
+Mark a setting *Done* only when the public repo shows it on, then commit and push the `README.md` change. On the free plan these cover public repositories only, so say "public repositories" on the line, not "every repository".
 
 ## Step 4 — Org metadata and Project
 

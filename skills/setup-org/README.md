@@ -1,6 +1,6 @@
 # Set Up an Org
 
-Turns a newly created GitHub organization into one that matches the cyberuni house: a public `.github` repo with the org profile, default community health files, and callers pinned to the shared workflows in `repobuddy/.github`; Discussions; an org Project; the org description and homepage; and logo candidates in the cyber-* icon frame.
+Turns a newly created GitHub organization into one that matches the cyberuni house: a public `.github` repo with the org profile and default community health files; a public `community` repo that holds the org Discussions; an org Project; the org description and homepage; and logo candidates.
 
 ## When to use
 
@@ -10,9 +10,9 @@ Turns a newly created GitHub organization into one that matches the cyberuni hou
 
 ## What it does
 
-Copies `cyber-civitas/.github` rather than writing the files fresh, renames the org, rewrites the profile from the org's decision record, and adds the org's packages to the publish gate's first-party list. Then it creates the repo, turns on Discussions, sets the org metadata, and creates a Project.
+Copies `cyber-uni/.github` rather than writing the files fresh, leaving out its logo and workflows, renames the org, and rewrites the profile from the org's decision record. The org's purpose decides whether the contributing guide assumes pnpm and whether the logo uses the cyber-* frame, and the owner chooses the support channel: Discussions or a chat server. Then it creates the `.github` and `community` repos, turns on Discussions in `community`, sets the org metadata, and creates a Project. A repo that needs CI or a release calls the shared workflows in `repobuddy/.github`.
 
-For the logo it draws three or four glyph candidates in the shared frame and renders them as 512px light and dark PNGs plus a 16px contact sheet. The owner picks one and uploads it: GitHub has no API for org avatars, or for the org's discussion source, so the skill hands those back as a list.
+For the logo it draws three or four glyph candidates and renders them as 512px light and dark PNGs plus a 16px contact sheet. The owner picks one and uploads it: GitHub has no API for org avatars, or for the org's discussion source, so the skill hands those back as a list. The owner also grants `gh` the `project` and `admin:org` scopes.
 
 ## Install
 

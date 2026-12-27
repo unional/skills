@@ -1,13 +1,15 @@
 ---
 name: setup-org
-description: "Set up a new GitHub organization in the cyberuni house style — a public .github repo with the org profile and community health files, with callers pinned to the shared workflows in repobuddy/.github; Discussions; an org Project; org description and homepage; and a logo drawn in the cyber-* icon frame, rendered as light and dark PNG avatars for the owner to pick. Use when asked to 'set up the org', 'set up the new org', 'add a .github repo', 'add an org profile', 'make an org logo', or right after the owner creates an org through the web UI."
+description: "Set up a new GitHub organization in the cyberuni house style — a public .github repo with the org profile and community health files; a public community repo that holds the org Discussions; an org Project; org description and homepage; and logo candidates rendered as light and dark PNG avatars for the owner to pick. Use when asked to 'set up the org', 'set up the new org', 'add a .github repo', 'add an org profile', 'make an org logo', or right after the owner creates an org through the web UI."
 ---
 
 # Set Up an Org
 
-Turns an empty GitHub organization into one that matches the house: a profile page, default community health files every repo inherits, reusable workflows the repos call, a place for questions, a place to track work, and a mark in the cyber-* icon family.
+Turns an empty GitHub organization into one that matches the house: a profile page, default community health files every repo inherits, a `community` repo for Discussions, a place to track work, and a logo.
 
-The reference is [`cyber-civitas/.github`](https://github.com/cyber-civitas/.github). Copy from it, do not write these files fresh. Proven on `cyberuni-agent` (cyber-civitas decision 0006).
+The reference is [`cyber-uni/.github`](https://github.com/cyber-uni/.github). Copy from it, do not write these files fresh. [`toge-studio/.github`](https://github.com/toge-studio/.github) is the worked example for an org that ships no packages.
+
+The new org gets **no workflows of its own**. A repo that needs CI or a release calls the shared workflows in [`repobuddy/.github`](https://github.com/repobuddy/.github) at `@v2` directly.
 
 ## When to use
 
@@ -22,7 +24,8 @@ GitHub has no API for three of the steps. Plan for them from the start and list 
 
 | Step | Who | Why |
 | --- | --- | --- |
-| Create the org (GitHub and npm) | owner | web UI only; npm needs an interactive login |
+| Create the org on GitHub, and on npm if it publishes packages | owner | web UI only; npm needs an interactive login |
+| Grant `gh` the scopes (Step 4) | owner | interactive login |
 | Pick the logo | owner | taste; you draw candidates, never choose |
 | Upload the avatar | owner | no API |
 | Set the org discussion source | owner | **Settings → Discussions**; no API |
@@ -31,58 +34,89 @@ GitHub has no API for three of the steps. Plan for them from the start and list 
 
 Get explicit authorization for the public steps: creating a public repo and pushing to it are visible at once. A harness permission check may refuse `gh repo create --public` even when the owner authorized it; stop and report it rather than routing around it.
 
-## Step 1 — Read the org's purpose
+## Step 1 — Read the org's purpose and ask what depends on it
 
 Find what the org is for before you write a word of its profile. For a house org there is a decision record (for `cyberuni-agent`, cyber-civitas decision 0006). The profile, description, project, and glyph all come from it. If there is none, ask the owner for one sentence of purpose.
 
+The purpose decides two things later:
+
+| Question | Yes | No |
+| --- | --- | --- |
+| Does the org publish Node packages or agent plugins? | keep the reference's pnpm contributing guide, pull request checklist, and bug report fields | take those three from `toge-studio/.github`, which assumes no language or package manager |
+| Is the org part of the cyber-* family? | the logo uses the cyber-* frame | the logo does not (Step 5) |
+
+Then ask the owner **which support channel** takes questions: the org's Discussions, or a chat server such as Discord. Do not assume either; `cyber-uni` uses Discord and `toge-studio` uses Discussions.
+
 ## Step 2 — Build the `.github` repo from the reference
 
-Export the reference's tree, not its history:
+Export the reference's tree, not its history, without its logo, its workflows, and what only serves them:
 
 ```bash
 mkdir <scratch>/<org>-github
-git -C <reference-clone> archive HEAD | tar -x -C <scratch>/<org>-github
+git -C <reference-clone> archive HEAD -- . \
+  ':(exclude)brand' \
+  ':(exclude).github/workflows' ':(exclude).github/actions' ':(exclude).github/renovate.json' \
+  ':(exclude)workflow-templates' ':(exclude)test' \
+  | tar -x -C <scratch>/<org>-github
 ```
 
-Then change only what names the old org:
+Then change only what names the old org or does not fit the new one:
 
 | Path | Change |
 | --- | --- |
-| every `cyber-civitas/.github` ref | the new `<org>/.github`, except workflow and Renovate refs. The shared reusable workflows live in `repobuddy/.github`, so keep those calls on `repobuddy/.github/...@v2` (`v1` is retired), and point Renovate at `github>repobuddy/renovate-preset` |
-| `README.md`, `AGENTS.md`, `.github/CONTRIBUTING.md` | the org name in prose |
-| `profile/README.md` | rewrite from Step 1: what the org ships, one table, one **Read more** link |
-| `.github/actions/publish-gate/publish-gate.mjs` | add the org's npm scope and its unscoped package names to `FIRST_PARTY`, with a test in `publish-gate.test.mjs`. Wildcards must be a whole scope, so list unscoped names one by one |
-| `README.md` § Organization setup | mark each setting *Done* or *Not yet*. The reference lists CodeQL, private vulnerability reporting, Codecov, and Renovate as in place; in a new org none of them are |
-| `.github/SUPPORT.md`, `ISSUE_TEMPLATE/config.yml` | the docs site and chat links, if the org has its own |
+| `profile/README.md` | rewrite from Step 1: what the org ships, one table if it ships more than one thing, one **Read more** link |
+| `README.md` | the org name; drop the **Workflows** and **Versioning** sections; say that repos call `repobuddy/.github` at `@v2`; keep in **Organization setup** only the lines that apply to this org, each marked *Done* or *Not yet* (in a new org, none is in place) |
+| `AGENTS.md` | the org name; drop **The glyph** section and everything about workflows, actions, and tests |
+| `.github/CONTRIBUTING.md`, `pull_request_template.md`, `ISSUE_TEMPLATE/bug_report.yml` | per Step 1 |
+| `.github/SUPPORT.md`, `SECURITY.md`, `ISSUE_TEMPLATE/config.yml` | point questions at the chosen channel. Discussions is `https://github.com/<org>/community/discussions`. Replace or drop the reference's docs-site links |
+| `.github/CODE_OF_CONDUCT.md` | the enforcement contact: the chat link, or `@unional` when the channel is Discussions, which is public |
 
-Keep everything else verbatim: the code of conduct, the issue forms, the pull request template, the pinned action SHAs, the comments that record why a line exists. `FUNDING.yml` stays `ko_fi: unional`.
+Keep everything else verbatim: the rest of the code of conduct, the feature request form, the comments that record why a line exists. `FUNDING.yml` stays `ko_fi: unional`.
 
 Check before committing:
 
 ```bash
-grep -rn -i '<old-org>' .            # expect only deliberate links, such as the docs site
-node --test '.github/**/*.test.mjs' 'test/*.test.mjs'
+grep -rn -i -E 'cyber-uni|discord' .   # expect only deliberate links
 ```
 
-Check every link in `profile/README.md` with `curl -o /dev/null -w '%{http_code}'`. A decision record may be merged but not yet deployed.
+Check every link in `profile/README.md` with `curl -o /dev/null -w '%{http_code}'`. A decision record may be merged but not yet deployed. The `community` links resolve only after Step 3.
 
-## Step 3 — Create the repo and push
+## Step 3 — Create the two repos
 
-The repo is new and empty, so the initial commits go straight to `main`:
+Both repos are new and empty, so the initial commits go straight to `main`. From the `.github` tree:
 
 ```bash
-git init -b main && git add -A && git commit -s -m "feat: org profile, community health files, and reusable pnpm workflows"
+git init -b main && git add -A && git commit -s -m "feat: org profile and community health files"
 gh repo create <org>/.github --public \
-  --description "<org> organization profile, community health files, and reusable workflows" \
+  --description "<org> organization profile and community health files" \
   --source . --remote origin --push
-gh repo edit <org>/.github --enable-discussions
 ```
 
-The repo must be **public**: GitHub reads the profile and the default health files only from a public `.github`.
+The repo must be **public**: GitHub reads the profile and the default health files only from a public `.github`. **Do not cut a tag**: it holds nothing that a caller pins.
 
-**Do not cut a tag.** The org's reusable workflows are not a release line of their own: callers use `repobuddy/.github@v2`. Leave any tag of the org's own `.github` as a *Not yet* line in the README and in the report.
+Discussions live in a separate public repo, `<org>/community`, and stay off in `.github`. Permission to moderate org discussions comes from the source repo, so a `.github` source would give every moderator write access to the org's profile and policies.
+
+Copy the `README.md` of [`cyber-uni/community`](https://github.com/cyber-uni/community) (chat channel) or [`toge-studio/community`](https://github.com/toge-studio/community) (Discussions) into a second directory, rename the org and its links, then:
+
+```bash
+git init -b main && git add -A && git commit -s -m "docs: add the community README"
+gh repo create <org>/community --public \
+  --description "Discussions for the <org> organization" \
+  --source . --remote origin --push
+gh repo edit <org>/community --enable-discussions
+```
+
+The owner then sets `community` as the organization's discussion source. Changing the source later [does not move existing threads](https://docs.github.com/en/organizations/managing-organization-settings/enabling-or-disabling-github-discussions-for-an-organization), so if the org already has threads in another repo, ask the owner before you move the source.
 
 ## Step 4 — Org metadata and Project
+
+Setting the org description takes the `admin:org` scope, and `gh project` takes `project`. Ask the owner to run this once, in their own interactive terminal:
+
+```bash
+gh auth refresh -h github.com -s project,admin:org
+```
+
+Then:
 
 ```bash
 gh api -X PATCH orgs/<org> -f description="<one sentence from Step 1>" -f blog="<homepage>"
@@ -92,11 +126,13 @@ gh project edit <n> --owner <org> --description "<what the project tracks>"
 
 The homepage is the site that documents the org's work today, even if it lives under another org. A homepage that 404s is worse than none. Projects start private; leave them so.
 
-`PATCH orgs/<org>` needs an org owner's token. `gh project` needs the `project` scope (`gh auth refresh -s project`).
+`PATCH orgs/<org>` also needs the token's user to be an org owner. `admin:org` is broad; in the report, tell the owner they can drop it with `gh auth refresh -h github.com -r admin:org`.
 
 ## Step 5 — Draw logo candidates
 
-Follow the cyber-* icon system, `docs/design/icon-system.md` in `cyberuni/cyber-mux`: the two frame paths copied verbatim, a glyph in the 32..96 slot, at least 5 units of clearance from the frame, monochrome. The **Icon** paragraph in Step 4 of this plugin's `website.init` reference (`references/website.init.md`) has the short version.
+For an org outside the cyber-* family, skip the frame rules in the next paragraph: the mark is the org's own. The glyph, render, and commit rules below still apply.
+
+For a cyber-* org, follow the cyber-* icon system, `docs/design/icon-system.md` in `cyberuni/cyber-mux`: the two frame paths copied verbatim, a glyph in the 32..96 slot, at least 5 units of clearance from the frame, monochrome. The **Icon** paragraph in Step 4 of this plugin's `website.init` reference (`references/website.init.md`) has the short version.
 
 How to choose a glyph (precedent: the civitas glyph study, § The glyph in `cyber-civitas.github.io/AGENTS.md`):
 
@@ -114,14 +150,14 @@ google-chrome --headless=new --hide-scrollbars --window-size=512,512 --screensho
 
 Look at the contact sheet yourself before reporting it, and redraw any candidate that fails the 16px test.
 
-Do not commit candidates to the `.github` repo: once public, removing them is a deletion. Save them somewhere durable outside it and give the paths in the report. After the owner picks, commit the chosen SVG pair and both PNGs under `brand/` in the `.github` repo, and the owner uploads `brand/org-avatar-light.png` (or dark) as the avatar.
+Do not commit candidates to the `.github` repo: once public, removing them is a deletion. Save them somewhere durable outside it and give the paths in the report. After the owner picks, commit the chosen SVG pair and both PNGs under `brand/` in the `.github` repo, and the owner uploads `brand/org-avatar-light.png` (or dark) as the avatar. Add the logo to the `.github` `README.md`.
 
 ## Step 6 — Report
 
 One report, with:
 
-1. The `.github` repo URL and its commit
+1. The `.github` and `community` repo URLs and their commits
 2. The Project URL
 3. The org description and homepage as set
 4. The logo candidates: label, what each glyph draws, and the path of each render and the contact sheet
-5. The owner's list: pick the logo and upload it, set the discussion source, cut `v1` when the first repo moves in, and each *Not yet* line from the README
+5. The owner's list: pick the logo and upload it, set the discussion source to `community`, drop `admin:org`, and each *Not yet* line from the README

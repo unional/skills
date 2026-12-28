@@ -1,5 +1,16 @@
 # unional-skills
 
+## 2.1.0
+
+### Minor Changes
+
+- 1991321: `sweep-dependency`: the pod brief now states a worker contract and a Done when block (D1 to D6), and the pod's report must give evidence for each check. The Operator counts a repo done only on a report with evidence for every check, and the skill gains its own Done when criteria and evals.
+- 1ad663c: `technical-writer` now plans a docs site before writing it. It lists reader tasks and the capabilities that serve them, finds the gaps against existing pages, and derives pages from that list. Each page gets one Diátaxis type, with tests to classify and split a mixed page. Per-key config detail stays in the JSON schema, and the site links to it. The skill gains `## Done when` criteria and evals, including a case that documents a config feature.
+
+### Patch Changes
+
+- e1fe2d7: `setup-org`: copy from `cyber-uni/.github` without its workflows or logo, put Discussions in a separate `community` repo, ask which support channel to use, make the pnpm contributing files and the cyber-* logo frame depend on the org's purpose, ask for the `admin:org` scope, check the security settings before marking them, and drop the advice to cut a `v1` tag.
+
 ## 2.0.0
 
 ### Major Changes

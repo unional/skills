@@ -4,7 +4,7 @@
 	"extends": ["config:recommended", ":preserveSemverRanges", ":semanticCommits"],
 	"minimumReleaseAge": "3 days",
 	"platformAutomerge": true,
-	"rebaseWhen": "behind-base-branch",
+	"rebaseWhen": "automerging",
 	"gitIgnoredAuthors": ["41898282+github-actions[bot]@users.noreply.github.com"],
 	"packageRules": [
 		{
@@ -14,7 +14,8 @@
 		{
 			"matchUpdateTypes": ["major"],
 			"automerge": false,
-			"additionalBranchPrefix": "major-"
+			"additionalBranchPrefix": "major-",
+			"schedule": ["before 6am on monday"]
 		},
 		{
 			"description": "Majors of dev tooling and the packageManager field merge after a longer soak",
@@ -49,6 +50,18 @@
 			"automerge": false
 		},
 		{
+			"description": "TypeScript majors wait for approval; tooling often lags the new major",
+			"matchUpdateTypes": ["major"],
+			"matchPackageNames": ["typescript"],
+			"automerge": false,
+			"dependencyDashboardApproval": true
+		},
+		{
+			"description": "Pin @biomejs/biome so lock file maintenance cannot bump past the committed config schema",
+			"matchPackageNames": ["@biomejs/biome"],
+			"rangeStrategy": "pin"
+		},
+		{
 			"description": "Changeset contract: the shared workflow may write a patch changeset for these",
 			"matchDepTypes": ["dependencies", "optionalDependencies", "pnpm.catalog.*"],
 			"matchUpdateTypes": ["minor", "patch", "pin", "digest"],
@@ -78,6 +91,7 @@
 	},
 	"lockFileMaintenance": {
 		"enabled": true,
-		"automerge": true
+		"automerge": true,
+		"schedule": ["before 6am on monday"]
 	}
 }

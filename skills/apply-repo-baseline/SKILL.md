@@ -467,8 +467,10 @@ gh api repos/repobuddy/renovate-preset/contents/default.json --jq .content | bas
 
 Two couplings in that preset worth preserving:
 
-- `rebaseWhen: "behind-base-branch"` is what makes `strict_required_status_checks_policy: true`
-  survive automerge. Without it every bot PR stalls waiting to be brought up to date.
+- `rebaseWhen: "automerging"` is what makes `strict_required_status_checks_policy: true`
+  survive automerge. Automerge PRs still rebase when they fall behind, so strict protection
+  and `platformAutomerge` keep working. Non-automerge PRs are not rebased on every base
+  move, which cuts wasted CI on failing majors.
 - `minimumReleaseAge: "3 days"` is the supply-chain soak. It is longer than the one day
   `minimumreleaseage=1440` sets in `.npmrc`: pnpm refuses a version younger than a day at install
   time, and Renovate waits three days before it even proposes one. `vulnerabilityAlerts` shortens
